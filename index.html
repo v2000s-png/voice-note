@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#121212">
+<title>불편녹음</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--sub:light-dark(#5a6670,#9fb0ba);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#1a2830);--rule:light-dark(#cfd8dd,#2a3a44)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:16px 18px 48px}
+header{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:10px}
+.tab{background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:3px 8px}
+h1{font-size:22px;line-height:1.2;margin:0}
+#today{margin-left:auto;color:var(--sub);font-size:14px}
+#gear{min-width:44px;min-height:44px;border:0;background:transparent;color:var(--sub);font-size:14px;cursor:pointer}
+.stage{display:flex;flex-direction:column;align-items:center;padding:28px 0 18px}
+#rec{width:min(64vw,240px);aspect-ratio:1;border-radius:50%;border:0;background:var(--red);color:#fff;font:700 20px/1.3 inherit;cursor:pointer;box-shadow:0 10px 30px rgba(227,18,11,.35);position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#rec:focus-visible{outline:4px solid var(--slate);outline-offset:6px}
+#rec .dot{display:block;width:34px;height:34px;margin:0 auto 10px;border-radius:50%;background:#fff}
+#rec.on{background:#b00d08}
+#rec.on .dot{border-radius:6px;width:30px;height:30px}
+#rec.on::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:4px solid var(--red);animation:p 1.2s ease-out infinite}
+@keyframes p{from{opacity:.9;transform:scale(.92)}to{opacity:0;transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){#rec.on::after{animation:none}}
+#stat{margin:16px 0 0;color:var(--sub);font-size:15px;text-align:center;min-height:1.5em}
+#live{background:var(--panel);padding:14px 16px;min-height:72px;font-size:17px;white-space:pre-wrap}
+#live:empty::before{content:"말한 내용이 여기에 글자로 나타납니다";color:var(--sub)}
+details{margin-top:14px;border-top:1px solid var(--rule);padding-top:10px}
+summary{cursor:pointer;color:var(--slate);font-weight:600;min-height:44px;display:flex;align-items:center}
+textarea,input{width:100%;font:16px/1.5 inherit;padding:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+textarea{min-height:96px}
+label{display:block;font-size:14px;color:var(--sub);margin:10px 0 4px}
+.row{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:8px}
+.hint{color:var(--sub);font-size:13px}
+button.s{min-height:44px;padding:0 18px;border:0;background:var(--ink);color:var(--bg);font:600 15px inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+h2{font-size:17px;line-height:1.3;margin:28px 0 6px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+ol{list-style:none;margin:0;padding:0}
+li{border-bottom:1px solid var(--rule);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+li time{color:var(--sub);font-size:13px}
+li .t{grid-column:1;overflow-wrap:anywhere}
+li .b{grid-row:1/3;grid-column:2;align-self:center}
+.tag{font-size:12px;margin-left:6px;color:var(--slate)}
+.wait{color:var(--red)}
+.del{min-height:44px;min-width:44px;border:1px solid var(--rule);background:transparent;color:var(--sub);font:13px inherit;cursor:pointer;padding:0 10px}
+.del.sure{border-color:var(--red);color:var(--red)}
+#empty{color:var(--sub);font-size:15px;padding:10px 0}
+#setup{background:var(--panel);padding:14px 16px;margin-top:16px}
+#setup h2{margin-top:0}
+#setup ol{list-style:decimal;padding-left:20px;font-size:14px}
+#setup li{display:list-item;border:0;padding:2px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><span class="tab">현장</span><h1>불편 녹음기</h1><span id="today"></span><button id="gear" type="button" aria-label="설정">설정</button></header>
+
+<section id="setup" hidden>
+  <h2>처음 한 번: 저장소 연결</h2>
+  <ol>
+    <li>깃허브에서 <b>Fine-grained token</b>을 만듭니다 (설치 안내 문서 참고).</li>
+    <li>저장소는 기록용 비공개 저장소 하나만, 권한은 <b>Contents: Read and write</b>만 줍니다.</li>
+    <li>만든 토큰을 아래 칸에 붙여넣고 <b>연결 확인</b>을 누릅니다. 토큰은 이 폰에만 저장됩니다.</li>
+  </ol>
+  <label for="cfgOwner">깃허브 계정</label>
+  <input id="cfgOwner" autocomplete="off" spellcheck="false" value="v2000s-png">
+  <label for="cfgRepo">기록 저장소 이름</label>
+  <input id="cfgRepo" autocomplete="off" spellcheck="false" value="realestate-improve">
+  <label for="cfgToken">토큰</label>
+  <input id="cfgToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_로 시작">
+  <div class="row"><span class="hint" id="cfgMsg"></span><button class="s" id="cfgSave" type="button">연결 확인</button></div>
+</section>
+
+<div class="stage">
+  <button id="rec" type="button"><span class="dot"></span><span id="recLabel">누르고 말하기</span></button>
+  <p id="stat" aria-live="polite">준비 중…</p>
+</div>
+
+<div id="live" aria-live="polite"></div>
+
+<details id="typeBox">
+  <summary>글로 입력하기</summary>
+  <textarea id="typed" placeholder="불편했던 상황을 적어주세요. 키보드의 마이크 버튼으로 말해도 됩니다."></textarea>
+  <div class="row"><span class="hint">녹음이 안 될 때 쓰는 예비 입력칸</span><button class="s" id="typedSave" type="button">저장</button></div>
+</details>
+
+<h2>최근 기록 (이 폰)</h2>
+<ol id="list"></ol>
+<p id="empty">아직 기록이 없습니다. 위의 빨간 버튼을 누르고 불편했던 점을 말해보세요.</p>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const rec=$('rec'),recLabel=$('recLabel'),stat=$('stat'),live=$('live'),list=$('list'),empty=$('empty'),today=$('today');
+const pad=n=>String(n).padStart(2,'0');
+const stamp=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const newId=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}-${Math.random().toString(36).slice(2,6)}`;
+const say=t=>{stat.textContent=t};
+
+// ---- 저장소(로컬) ----
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cfg=load('cfg',{owner:'v2000s-png',repo:'realestate-improve',token:''});
+let items=load('items',[]); // {id,text,createdAt,ts,via,sent,sha,path}
+const keep=()=>store('items',items);
+
+// ---- 깃허브 ----
+const b64=s=>{const b=new TextEncoder().encode(s);let r='';for(const x of b)r+=String.fromCharCode(x);return btoa(r)};
+const api=(path,opt={})=>fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}${path}`,{...opt,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.headers||{})}});
+
+let flushing=false;
+async function flush(){
+  if(flushing||!cfg.token)return;flushing=true;
+  for(const it of items.filter(x=>!x.sent)){
+    const path=`inbox/${it.id}.json`;
+    const body={text:it.text,createdAt:it.createdAt,ts:it.ts,via:it.via,status:'신규'};
+    try{
+      const r=await api('/contents/'+path,{method:'PUT',body:JSON.stringify({message:'기록 '+it.createdAt,content:b64(JSON.stringify(body,null,2)+'\n')})});
+      if(r.ok){const j=await r.json();it.sent=true;it.path=path;it.sha=j.content&&j.content.sha;keep();say('저장했습니다 · '+it.createdAt)}
+      else if(r.status===422){it.sent=true;it.path=path;keep()} // 이미 있음
+      else if(r.status===401||r.status===403||r.status===404){say('저장소 연결을 확인해주세요 (설정)');break}
+      else{say('잠시 후 자동으로 다시 저장합니다');break}
+    }catch(e){say('인터넷이 연결되면 자동 저장됩니다 (폰에 보관 중)');break}
+  }
+  flushing=false;render();
+}
+
+function save(text,via){
+  text=(text||'').replace(/\s+/g,' ').trim();
+  if(!text){say('들린 말이 없어 저장하지 않았습니다');return false}
+  const d=new Date();
+  items.unshift({id:newId(d),text,createdAt:stamp(d),ts:d.getTime(),via,sent:false});
+  items=items.slice(0,200);keep();render();
+  if(!cfg.token){say('폰에 저장했습니다. 설정에서 저장소를 연결하면 PC로 올라갑니다');$('setup').hidden=false;return true}
+  say('저장 중…');flush();return true;
+}
+
+let armed=null;
+function render(){
+  list.textContent='';
+  for(const r of items.slice(0,30)){
+    const li=document.createElement('li');
+    const tm=document.createElement('time');tm.textContent=r.createdAt;
+    const g=document.createElement('span');g.className='tag'+(r.sent?'':' wait');g.textContent=r.sent?'PC 전송됨':'전송 대기';tm.append(g);
+    const t=document.createElement('div');t.className='t';t.textContent=r.text;
+    const b=document.createElement('button');b.type='button';b.className='del b'+(armed===r.id?' sure':'');b.textContent=armed===r.id?'정말 삭제':'삭제';
+    b.onclick=()=>{if(armed!==r.id){armed=r.id;render();return}armed=null;remove(r)};
+    li.append(tm,t,b);list.append(li);
+  }
+  empty.hidden=items.length>0;
+  const d=new Date(),k=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const n=items.filter(r=>r.createdAt.startsWith(k)).length;
+  today.textContent=n?`오늘 ${n}건`:'';
+}
+
+async function remove(r){
+  if(r.sent&&r.sha&&cfg.token){
+    try{const x=await api('/contents/'+r.path,{method:'DELETE',body:JSON.stringify({message:'기록 삭제 '+r.createdAt,sha:r.sha})});
+      if(!x.ok&&x.status!==404){say('PC 쪽 기록은 지우지 못했습니다 (이미 수집됐을 수 있음)')}}catch(e){say('인터넷 연결 후 다시 시도해주세요');return}
+  }
+  items=items.filter(x=>x.id!==r.id);keep();render();say('삭제했습니다');
+}
+
+// ---- 음성 인식 ----
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let sr=null,want=false,buf='',sess='',interim='',restarts=0;
+function showLive(){live.textContent=[buf,sess,interim].filter(Boolean).join(' ')}
+function setOn(on){rec.classList.toggle('on',on);recLabel.textContent=on?'듣는 중 · 누르면 저장':'누르고 말하기'}
+function startSR(){
+  sr=new SR();sr.lang='ko-KR';sr.continuous=true;sr.interimResults=true;
+  sess='';interim='';
+  sr.onresult=e=>{
+    let f='',i='';
+    for(const res of e.results){const t=res[0].transcript.trim();if(!t)continue;
+      if(res.isFinal){f=(f&&t.startsWith(f))?t:(f?f+' '+t:t)}else i=t}
+    sess=f;interim=i;showLive();
+  };
+  sr.onerror=e=>{
+    if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;say('마이크 허용이 필요합니다. 크롬 설정에서 마이크를 허용해주세요');$('typeBox').open=true}
+    else if(e.error==='network'){say('음성 인식에 인터넷이 필요합니다')}
+  };
+  sr.onend=()=>{
+    if(sess)buf=(buf?buf+' ':'')+sess;
+    if(interim&&!want)buf=(buf?buf+' ':'')+interim;
+    sess='';interim='';
+    if(want&&restarts<30){restarts++;try{startSR();return}catch(e){}}
+    finish();
+  };
+  sr.start();
+}
+function finish(){
+  want=false;setOn(false);
+  const t=buf;buf='';sess='';interim='';
+  save(t,'voice');
+}
+
+rec.addEventListener('click',()=>{
+  if(!SR){$('typeBox').open=true;$('typed').focus();say('이 브라우저는 음성 인식을 지원하지 않습니다. 크롬에서 열어주세요');return}
+  if(!want){
+    want=true;restarts=0;buf='';live.textContent='';setOn(true);say('듣고 있습니다. 다 말하면 버튼을 다시 누르세요');
+    try{startSR()}catch(e){want=false;setOn(false);say('녹음을 시작하지 못했습니다. 다시 눌러주세요')}
+  }else{
+    want=false;say('저장 중…');
+    try{sr.stop()}catch(e){finish()}
+  }
+});
+
+$('typedSave').addEventListener('click',()=>{const ta=$('typed');if(save(ta.value,'typed'))ta.value=''});
+
+// ---- 설정 ----
+$('gear').addEventListener('click',()=>{$('setup').hidden=!$('setup').hidden});
+$('cfgOwner').value=cfg.owner;$('cfgRepo').value=cfg.repo;
+$('cfgSave').addEventListener('click',async()=>{
+  const m=$('cfgMsg');
+  const next={owner:$('cfgOwner').value.trim(),repo:$('cfgRepo').value.trim(),token:$('cfgToken').value.trim()||cfg.token};
+  if(!next.token){m.textContent='토큰을 입력해주세요';return}
+  m.textContent='확인 중…';
+  const old=cfg;cfg=next;
+  try{
+    const r=await api('');
+    if(r.ok){const j=await r.json();if(j.permissions&&j.permissions.push===false){m.textContent='쓰기 권한이 없습니다';cfg=old;return}
+      store('cfg',cfg);$('cfgToken').value='';m.textContent='연결됐습니다';setTimeout(()=>{$('setup').hidden=true},800);flush()}
+    else{cfg=old;m.textContent=r.status===401?'토큰이 올바르지 않습니다':'저장소를 찾을 수 없습니다 (이름·권한 확인)'}
+  }catch(e){cfg=old;m.textContent='인터넷 연결을 확인해주세요'}
+});
+
+addEventListener('online',flush);
+render();
+if(!cfg.token){$('setup').hidden=false;say('먼저 저장소를 연결해주세요. 연결 전에도 녹음은 폰에 저장됩니다')}
+else{say(SR?'버튼을 누르고 말하세요':'크롬에서 열어주세요');flush()}
+if(!SR)$('typeBox').open=true;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
