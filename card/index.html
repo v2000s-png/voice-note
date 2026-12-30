@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이로운부동산 · 김진의 실장 디지털 명함</title>
+<meta name="description" content="가족과 같은 마음, 정확한 판단, 이로운 선택. 문의 033-242-5859 · 인스타그램 짜굼이네(@v1261614)">
+
+<!-- 카카오톡 / 문자 / SNS 미리보기 (Open Graph) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://v2000s-png.github.io/voice-note/card/">
+<meta property="og:title" content="이로운부동산 · 김진의 실장">
+<meta property="og:description" content="가족과 같은 마음, 정확한 판단, 이로운 선택. 문의 033-242-5859">
+<meta property="og:image" content="https://v2000s-png.github.io/voice-note/card/preview.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="ko_KR">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg-top: #f6f4ef;
+    --bg-bottom: #e9efe9;
+    --card: #ffffff;
+    --surface-oat: #f7f3eb;
+    --surface-sage: #edf2ef;
+    --pine: #213831;
+    --gold: #dfbe75;
+    --gold-line: rgba(198, 159, 77, 0.38);
+    --gold-ink: #84611b;
+    --ink: #1e2d28;
+    --ink-sub: #53645e;
+    --line: rgba(33, 56, 49, 0.10);
+    --shadow: 0 18px 42px rgba(31, 51, 46, 0.08);
+    --shadow-sm: 0 6px 18px rgba(31, 51, 46, 0.05);
+    --radius: 26px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 20px 16px calc(38px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  @media (min-width: 780px) {
+    .wrap {
+      padding: 40px 28px calc(48px + env(safe-area-inset-bottom));
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      align-items: start;
+      gap: 24px;
+    }
+    .full-span {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .biz-card, .jjagumi-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 26px 22px 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    min-width: 0;
+  }
+
+  .jjagumi-card {
+    padding: 22px 20px;
+  }
+
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .office-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--pine);
+    letter-spacing: -0.01em;
+  }
+
+  .reg-text {
+    font-size: 12px;
+    color: var(--ink-sub);
+    white-space: nowrap;
+  }
+
+  .profile-hero {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .brand-logo {
+    width: 76px;
+    height: 76px;
+    border-radius: 20px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1.5px solid var(--gold-line);
+    box-shadow: var(--shadow-sm);
+    background: #1f332e;
+  }
+
+  .hero-meta { min-width: 0; }
+
+  .person-name {
+    margin: 0;
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.12;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .person-role {
+    margin: 6px 0 0;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--gold-ink);
+  }
+
+  .office-sub {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: var(--ink-sub);
+  }
+
+  .sig-quote {
+    margin: 0 0 18px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: var(--surface-oat);
+    border: 1px solid rgba(198, 159, 77, 0.22);
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  .sig-quote strong {
+    color: var(--pine);
+    font-weight: 700;
+  }
+
+  .contact-list {
+    display: grid;
+    gap: 9px;
+    margin-bottom: 18px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 15px;
+    background: var(--surface-sage);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+    min-height: 48px;
+  }
+
+  .contact-item.addr { align-items: flex-start; }
+
+  .contact-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold-ink);
+    white-space: nowrap;
+  }
+
+  .contact-value {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: right;
+  }
+
+  .contact-value.small {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.48;
+    word-break: keep-all;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 50px;
+    padding: 12px 12px;
+    border-radius: 15px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.14s ease, opacity 0.14s ease;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .btn:active { transform: scale(0.96); opacity: 0.9; }
+
+  .btn-pine {
+    background: #213831;
+    color: #f9f6ef;
+    box-shadow: 0 8px 18px rgba(33, 56, 49, 0.20);
+  }
+
+  .btn-gold {
+    background: #efe3c2;
+    color: #4f3a0e;
+    border-color: rgba(198, 159, 77, 0.36);
+  }
+
+  .btn-soft {
+    background: var(--surface-sage);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+
+  .side-stack {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .jjagumi-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .jjagumi-avatar {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 3px solid var(--gold);
+    box-shadow: var(--shadow-sm);
+    background: #fffdf9;
+  }
+
+  .jjagumi-meta { min-width: 0; }
+
+  .section-title {
+    margin: 0 0 4px;
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .section-sub {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold-ink);
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+
+  .topic-list {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  .topic-box {
+    background: var(--surface-oat);
+    border-radius: 16px;
+    padding: 13px 15px;
+    border: 1px solid rgba(198, 159, 77, 0.16);
+  }
+
+  .topic-box.sage {
+    background: var(--surface-sage);
+    border-color: var(--line);
+  }
+
+  .topic-head {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .topic-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink-sub);
+    word-break: keep-all;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--pine);
+    background: var(--surface-sage);
+    border: 1px solid var(--line);
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+
+  .insta-btn {
+    width: 100%;
+    min-height: 50px;
+    border-radius: 15px;
+    background: #213831;
+    color: #f9f6ef;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    border: 1px solid var(--gold-line);
+    box-shadow: 0 6px 16px rgba(33, 56, 49, 0.16);
+  }
+
+  .insta-btn:active { transform: scale(0.97); }
+
+  .note-card {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 16px 20px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--line);
+  }
+
+  .meta-note {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink-sub);
+    word-break: keep-all;
+  }
+
+  .meta-note strong { color: var(--ink); }
+
+  .footer-bar {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-sub);
+    padding-top: 2px;
+  }
+
+  .icon { width: 18px; height: 18px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="biz-card" aria-label="김진의 디지털 명함">
+      <div class="top-row">
+        <span class="office-name">이로운부동산공인중개사사무소</span>
+        <span class="reg-text">42110-2023-00003</span>
+      </div>
+
+      <div class="profile-hero">
+        <img class="brand-logo" src="iroun-logo.png" alt="이로운부동산 로고">
+        <div class="hero-meta">
+          <h1 class="person-name">김진의</h1>
+          <p class="person-role">실장 · 중개보조원</p>
+          <p class="office-sub">춘천지방법원정식경매등록사무소</p>
+        </div>
+      </div>
+
+      <p class="sig-quote">
+        안녕하세요~^^<br>
+        <strong>가족과 같은 마음, 정확한 판단, 이로운 선택.</strong><br>
+        고객에게 이로움을 드리는 이로운부동산입니다.
+      </p>
+
+      <div class="contact-list">
+        <a class="contact-item" href="tel:0332425859">
+          <span class="contact-label">문의</span>
+          <span class="contact-value">033-242-5859</span>
+        </a>
+        <a class="contact-item" href="tel:01084534266">
+          <span class="contact-label">휴대폰</span>
+          <span class="contact-value">010-8453-4266</span>
+        </a>
+        <div class="contact-item addr">
+          <span class="contact-label">오시는 길</span>
+          <span class="contact-value small">강원 춘천시 스포츠타운길 459<br>(온의동) 센트럴파크프라자 103호</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-pine" href="tel:0332425859">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          대표번호 전화
+        </a>
+        <a class="btn btn-soft" href="tel:01084534266">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          휴대폰 전화
+        </a>
+        <a class="btn btn-soft" href="https://map.naver.com/p/search/%EC%B6%98%EC%B2%9C%EC%8B%9C%20%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%83%80%EC%9A%B4%EA%B8%B8%20459%20%EC%84%BC%ED%8A%B8%EB%9F%B4%ED%8C%8C%ED%81%AC%ED%94%84%EB%9D%BC%EC%9E%90" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          오시는 길
+        </a>
+        <a class="btn btn-gold" id="saveVcfBtn" href="#">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          연락처 저장
+        </a>
+      </div>
+    </section>
+
+    <div class="side-stack">
+      <section class="jjagumi-card" aria-label="인스타그램 짜굼이네">
+        <div class="jjagumi-head">
+          <img class="jjagumi-avatar" src="jjagumi.jpg" alt="짜굼이네 캐릭터">
+          <div class="jjagumi-meta">
+            <h2 class="section-title">인스타그램 · 짜굼이네</h2>
+            <p class="section-sub">짜굼이가 꼭 필요한 정보를 쉽게 알려드려요</p>
+          </div>
+        </div>
+
+        <div class="topic-list">
+          <div class="topic-box sage">
+            <p class="topic-head">🏠 일상 · 주거 · 생활정보</p>
+            <p class="topic-desc">전·월세 체크리스트, 이사 전 공과금 정산, 등기부등본 읽는 법, 아파트 잔금 당일 꿀팁 등</p>
+          </div>
+          <div class="topic-box">
+            <p class="topic-head">💰 금융 · 경제 꿀팁</p>
+            <p class="topic-desc">살면서 놓치기 쉬운 생활 금융, 절약 정보, 꼭 챙겨야 할 제도 정리</p>
+          </div>
+        </div>
+
+        <div class="tags" aria-label="키워드">
+          <span class="tag">#이로운부동산</span>
+          <span class="tag">#짜굼이네</span>
+          <span class="tag">#일상생활정보</span>
+          <span class="tag">#주거꿀팁</span>
+          <span class="tag">#금융경제꿀팁</span>
+        </div>
+
+        <a class="insta-btn" href="https://www.instagram.com/v1261614/" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          짜굼이네 인스타 구경 가기 (@v1261614)
+        </a>
+      </section>
+
+      <section class="note-card" aria-label="신분 안내">
+        <p class="meta-note">
+          <strong>신분 안내</strong> · 이로운부동산공인중개사사무소 소속 <strong>중개보조원</strong>입니다.
+          특정 매물 광고가 아닌 사무소 소개·연락 연결 및 생활정보 안내용 명함입니다.
+        </p>
+      </section>
+    </div>
+
+    <p class="footer-bar full-span">이로운부동산공인중개사사무소 · 등록번호 42110-2023-00003</p>
+  </main>
+
+<script>
+  (function () {
+    const vcfLines = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "N:김;진의;;;",
+      "FN:김진의 (이로운부동산)",
+      "ORG:이로운부동산공인중개사사무소",
+      "TITLE:실장 (중개보조원)",
+      "TEL;TYPE=WORK,VOICE:033-242-5859",
+      "TEL;TYPE=CELL,VOICE:010-8453-4266",
+      "ADR;TYPE=WORK:;;강원 춘천시 스포츠타운길 459 (온의동) 센트럴파크프라자 103호;;;;대한민국",
+      "URL:https://www.instagram.com/v1261614/",
+      "NOTE:이로운부동산공인중개사사무소 (등록번호 42110-2023-00003) / 인스타그램 짜굼이네 @v1261614",
+      "END:VCARD"
+    ];
+    const saveBtn = document.getElementById("saveVcfBtn");
+    if (saveBtn) {
+      const blob = new Blob([vcfLines.join("\r\n")], { type: "text/vcard;charset=utf-8" });
+      saveBtn.setAttribute("href", URL.createObjectURL(blob));
+      saveBtn.setAttribute("download", "김진의_이로운부동산.vcf");
+    }
+  })();
+</script>
+</body>
+</html>
